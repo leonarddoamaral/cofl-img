@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>COFL</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+</head>
+<body>
+    <main>
+        <div class="title">
+            <h1 class="COFL-NAME">COFL</h1>
+        </div>
+        <div class="flag-container">
+            <div class="mastro">
+            </div>
+            <div class="flag">
+            </div>
+        </div>
+    </main>
+    <script>
+        // Fragmenta a bandeira em elementos menores para criar o efeito de movimento
+        var a = $('.flag').width();
+        for (var i = 0; i < a; i++) {
+            var flagElement = $("<div class='flag-element'>");
+            flagElement.css('background-position', -i + "px 0");
+            flagElement.css('animation-delay', i * 10 + 'ms');
+            $('.flag').append(flagElement)
+        }
+        // Adiciona um evento de mousemove para criar o efeito de movimento da bandeira
+        $(document).on('mousemove', function (e) {
+            let ax = -($(window).innerWidth() / 2 - e.pageX) / 30
+            let ay = ($(window).innerHeight() / 2 - e.pageY) / 30;
+            $('.flag-container').css("transform", `translate(-50%, -50%) rotateY(${ax}deg) rotateX(${ay}deg)`);
+        });
+    </script>
+</body>
+</html>

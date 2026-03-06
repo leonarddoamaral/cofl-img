@@ -1,0 +1,175 @@
+@property --valor-positivo-bandeira {
+    syntax: '<percentage>';
+    inherits: true;
+    initial-value: 5%;
+}
+
+@property --valor-nagativo-bandeira {
+    syntax: '<percentage>';
+    inherits: true;
+    initial-value: -5%;
+}
+
+:root {
+    --valor-positivo-bandeira: 3%;
+    --valor-nagativo-bandeira: -3%;
+    --bandeira-rapido-positivo: 15%;
+    --bandeira-rapido-negativo: -15%;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body{
+    background: radial-gradient(circle, #024db8 0%, #013f99 70%, #002a66 100%);
+}
+
+.title {
+    display: flex;
+    justify-content: center;
+}
+
+.COFL-NAME {
+    font-family: Arial, Helvetica, sans-serif;
+    color: rgba(245, 239, 227, 0.9);
+    text-shadow: 0 0 20px rgba(245, 239, 227, 0.4), 0 0 40px rgba(255, 255, 255, 0.2);
+    letter-spacing: 15px;
+    font-weight: bold;
+    font-size: 20rem;
+    -webkit-box-reflect: below -20px linear-gradient(transparent, rgba(255,255,255,0.1));
+    transition: all 0.5s ease-in-out;
+    user-select: none; 
+    /* impede o usuario de selecionar o texto, melhorando a experiência visual */
+}
+
+/* bandeira */
+
+.flag-container {
+    padding-top: 100px;
+    padding-bottom: 60px;
+    position: absolute;
+    margin: 0;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    display: flex;
+    align-items: flex-start;
+}
+
+.flag-container::after{
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 500px; 
+    height: 40px; 
+    background: rgba(0, 0, 0, 0.4); 
+    border-radius: 80%; 
+    filter: blur(10px);
+    z-index: 1; 
+}
+
+.flag {
+    width: 300px;
+    height: 200px;
+    display: flex;
+    overflow: visible;
+}
+
+
+
+.flag-element {
+    position: relative;
+    background: url("flag.png");
+    background-size: 300px 100%;
+    width: 3px;
+    height: 100%;
+    display: inline-block;
+    animation: wave 1s ease-in-out infinite alternate;
+    transition: --valor-positivo-bandeira 0.8s ease, --valor-nagativo-bandeira 0.8s ease;
+}
+
+.mastro {
+    width: 5px;           
+    height: 450px;         
+    background-color: #444; 
+    border-radius: 5px;
+    z-index: 2;
+    position: relative;
+}
+
+@keyframes wave {
+    0% {
+        top: var(--valor-nagativo-bandeira);
+    }
+
+    100% {
+        top: var(--valor-positivo-bandeira);
+    }
+}
+
+/* hover's */
+
+.flag:hover {
+    --valor-negativo-bandeira: var(--bandeira-rapido-negativo);
+    --valor-positivo-bandeira: var(--bandeira-rapido-positivo);
+    cursor: pointer;
+}
+
+.COFL-NAME:hover {
+    font-size: 22rem;
+    cursor: pointer;
+}
+
+.COFL-NAME:active{
+    text-shadow: 0 0 20px rgba(245, 239, 227, 0.7), 0 0 40px rgba(255, 255, 255, 0.5);
+}
+
+/* responsividade */
+
+@media screen and (max-width:910px) {
+    .COFL-NAME{
+        font-size: 12rem;
+    }
+    .COFL-NAME:hover {
+        font-size: 14rem;
+    }
+
+
+    .mastro{
+        height: 300px;
+    }
+    .flag{
+        width: 200px;
+        height: 150px;
+    }
+    .flag-element{
+        background-size: 150px 100%;
+    }
+}
+
+@media screen and (max-width:520px) {
+    
+    
+    .mastro{
+        height: 210px;
+    }
+    .flag{
+        width: 150px;
+        height: 100px;
+    }
+    
+}
+@media screen and (max-height: 700px) {
+    .mastro{
+        height: 210px;
+    }
+    .flag{
+        width: 150px;
+        height: 100px;
+    }
+}
